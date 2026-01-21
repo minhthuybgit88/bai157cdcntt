@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lọc sản phẩm bằng JavaScript</title>
+    <link rel="stylesheet" href="../CSS/9_8filter1.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <h1>CỬA HÀNG TRÀ SỮA</h1>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- LEFT MENU -->
+    <aside class="sidebar left">
+        <h3>Danh mục</h3>
+        <ul>
+            <li>Trà sữa</li>
+            <li>Nước cam</li>
+            <li>Cà phê</li>
+            <li>Trà chanh</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <section class="content">
+        <h2>Danh sách sản phẩm</h2>
+
+        <!-- TAB -->
+        <ul class="tab">
+            <li class="tab-item active" onclick="changeProductList('trend', this)">Phổ biến</li>
+            <li class="tab-item" onclick="changeProductList('new', this)">Mới nhất</li>
+            <li class="tab-item" onclick="changeProductList('best-sell', this)">Bán chạy</li>
+        </ul>
+
+        <!-- TREND -->
+        <div id="trend" class="product-box">
+            <ul class="product-list">
+                <li><img src="../IMAGE/u1.jpg"></li>
+                <li><img src="../IMAGE/u2.jpg"></li>
+                <li><img src="../IMAGE/u3.jpg"></li>
+                <li><img src="../IMAGE/u4.jpg"></li>
+                <li><img src="../IMAGE/u5.jpg"></li>
+                <li><img src="../IMAGE/u6.jpg"></li>
+            </ul>
+        </div>
+
+        <!-- NEW -->
+        <div id="new" class="product-box">
+            <ul class="product-list">
+                <li><img src="../IMAGE/u9.jpg"></li>
+                <li><img src="../IMAGE/u10.jpg"></li>
+                <li><img src="../IMAGE/u5.jpg"></li>
+                <li><img src="../IMAGE/u6.jpg"></li>
+                <li><img src="../IMAGE/u7.jpg"></li>
+                <li><img src="../IMAGE/u8.jpg"></li>
+            </ul>
+        </div>
+
+        <!-- BEST SELL -->
+        <div id="best-sell" class="product-box">
+            <ul class="product-list">
+                <li><img src="../IMAGE/u5.jpg"></li>
+                <li><img src="../IMAGE/u6.jpg"></li>
+                <li><img src="../IMAGE/u9.jpg"></li>
+                <li><img src="../IMAGE/u10.jpg"></li>
+                <li><img src="../IMAGE/u1.jpg"></li>
+                <li><img src="../IMAGE/u2.jpg"></li>
+            </ul>
+        </div>
+
+    </section>
+
+    <!-- RIGHT MENU -->
+    <aside class="sidebar right">
+        <h3>Khuyến mãi</h3>
+        <p>✔ Sale đến 50%</p>
+       <p>✔ Mua 2 tặng 1 (17h–19h)</p>
+        <p>✔ Free topping</p>
+    </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p> &copy; 2026 CỬA HÀNG TEA | Được thiết kế bởi Nguyễn Văn A | Hotline: 0983 xxx xxx</p>
+</footer>
+
+<script src="../JS/9_8filter1.js"></script>
+</body>
+</html>

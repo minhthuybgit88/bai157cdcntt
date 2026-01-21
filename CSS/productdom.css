@@ -1,0 +1,22 @@
+body{
+    margin: 0;
+    padding: 0px;
+}
+ul,#main-img{
+    float: left;
+}
+ul li{
+    list-style: none;
+}
+ul li img{
+    width: 100px;
+    cursor: pointer;
+}
+#main-img{
+    width: 500px;
+}
+#main-img img{
+    width: 413px;
+    margin-top:14px;
+    margin-left: 30px;
+}

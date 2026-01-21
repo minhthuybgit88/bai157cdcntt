@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kiểm tra trùng lặp HS–SV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+}
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+.upload{
+    text-align:center;
+    margin:20px 0;
+}
+button{
+    padding:10px 22px;
+    background:#3498db;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+}
+button:hover{background:#2980b9;}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    font-size:14px;
+}
+th,td{
+    border:1px solid #ccc;
+    padding:6px;
+    text-align:center;
+}
+th{
+    background:#3498db;
+    color:#fff;
+}
+tr.dup{
+    background:#ffe6e6;
+}
+.note{
+    margin-top:15px;
+    color:#555;
+    font-size:14px;
+}
+.success{color:green;font-weight:bold;}
+.error{color:red;font-weight:bold;}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>PHẦN MỀM KIỂM TRA TRÙNG LẶP HỌC SINH – SINH VIÊN</h1>
+
+<div class="upload">
+<input type="file" id="fileInput" accept=".xlsx,.csv">
+<button onclick="checkDuplicate()">Kiểm tra trùng</button>
+</div>
+
+<div id="result"></div>
+
+<div class="note">
+<b>Định dạng file Excel:</b><br>
+STT – Mã số HS – Họ – Họ đệm – Tên – Ngày sinh – Lớp nghề – Dân tộc – Giới tính – Nơi sinh – Lớp VH  
+<br><b>Tiêu chí:</b> Trùng <u>Họ + Họ đệm + Tên + Lớp nghề</u>
+</div>
+</div>
+
+<script>
+function checkDuplicate(){
+    const file=document.getElementById("fileInput").files[0];
+    if(!file){alert("Vui lòng chọn file Excel!");return;}
+
+    const reader=new FileReader();
+    reader.onload=e=>{
+        const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+        const sheet=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+        if(sheet.length===0){show("File rỗng","error");return;}
+
+        const cols=["STT","Mã số HS","Họ","Họ đệm","Tên","Ngày sinh",
+                    "Lớp nghề","Dân tộc","Giới tính","Nơi sinh","Lớp VH"];
+        for(let c of cols){
+            if(!(c in sheet[0])){show("Thiếu cột: "+c,"error");return;}
+        }
+
+        let map={},dup=[];
+        sheet.forEach(r=>{
+            let key=(r["Họ"]+" "+r["Họ đệm"]+" "+r["Tên"]+"|"+r["Lớp nghề"]).toLowerCase().trim();
+            if(map[key]){
+                dup.push(r);
+                if(map[key].count===1) dup.push(map[key].row);
+                map[key].count++;
+            }else{
+                map[key]={row:r,count:1};
+            }
+        });
+
+        if(dup.length===0){
+            show("✔ Không phát hiện học sinh trùng","success");
+        }else{
+            renderTable(dup);
+        }
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function show(msg,type){
+    document.getElementById("result").innerHTML=`<div class="${type}">${msg}</div>`;
+}
+
+function renderTable(data){
+    let html="<div class='error'>❌ DANH SÁCH TRÙNG LẶP</div><table><tr>";
+    Object.keys(data[0]).forEach(c=>html+=`<th>${c}</th>`);
+    html+="</tr>";
+    data.forEach(r=>{
+        html+="<tr class='dup'>";
+        Object.values(r).forEach(v=>html+=`<td>${v}</td>`);
+        html+="</tr>";
+    });
+    html+="</table>";
+    document.getElementById("result").innerHTML=html;
+}
+</script>
+</body>
+</html>

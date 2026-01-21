@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Quần Áo Thời Trang</title>
+    <link rel="stylesheet" href="../CSS/9_7product.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>👕CỬA HÀNG TEA</h1>
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Sản phẩm</a>
+        <a href="#">Khuyến mãi</a>
+        <a href="#">Liên hệ</a>
+    </nav>
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+    <section class="product">
+        <h2>Áo Thun Nam Cao Cấp</h2>
+
+        <div class="product-container">
+            <!-- DANH SÁCH ẢNH NHỎ -->
+            <ul class="thumbs">
+                <li><img src="../IMAGE/u1.jpg" onclick="changeImage('mot')" id="mot"></li>
+                <li><img src="../IMAGE/u2.jpg" onclick="changeImage('hai')" id="hai"></li>
+                <li><img src="../IMAGE/u3.jpg" onclick="changeImage('ba')" id="bon"></li>
+                <li><img src="../IMAGE/u4.jpg" onclick="changeImage('bon')" id="ba"></li>
+                <li><img src="../IMAGE/u5.jpg" onclick="changeImage('nam')" id="nam"></li>
+                <li><img src="../IMAGE/u6.jpg" onclick="changeImage('sau')" id="sau"></li>
+                <li><img src="../IMAGE/u7.jpg" onclick="changeImage('bay')" id="bay"></li>
+                <li><img src="../IMAGE/u8.jpg" onclick="changeImage('tam')" id="tam"></li>
+                <li><img src="../IMAGE/u9.jpg" onclick="changeImage('chin')" id="chin"></li>
+                <li><img src="../IMAGE/u10.jpg" onclick="changeImage('muoi')" id="muoi"></li>
+            </ul>
+
+            <!-- ẢNH CHÍNH -->
+            <div id="main-img">
+                <img src="../IMAGE/u1.jpg" id="img-main">
+            </div>
+
+            <!-- THÔNG TIN SẢN PHẨM -->
+            <div class="info">
+                <p><strong>Giá:</strong> 40.000 VNĐ</p>
+                <p><strong>Mô tả:</strong> Áo thun cotton 100%, mềm mại, thoáng mát, phù hợp đi học – đi chơi.</p>
+
+                <label>Số lượng:</label>
+                <input type="number" value="1" min="1">
+
+                <button>Mua ngay</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Shop Thời Trang | Liên hệ: shopthoitrang@gmail.com</p>
+</footer>
+
+<script src="../JS/productdom.js"></script>
+</body>
+</html>

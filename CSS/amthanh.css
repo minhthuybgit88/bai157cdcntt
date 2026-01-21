@@ -1,0 +1,14 @@
+/* Căn giữa toàn bộ trang */
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;   /* căn ngang */
+    align-items: center;       /* căn dọc */
+}
+
+/* Nếu muốn chỉnh riêng iframe */
+.iframe-am iframe {
+    max-width: 100%;
+}

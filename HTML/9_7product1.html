@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CỬA HÀNG TEA</title>
+    <link rel="stylesheet" href="../CSS/9_7product1.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>🍹 CỬA HÀNG TEA</h1>
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Menu</a>
+        <a href="#">Khuyến mãi</a>
+        <a href="#">Liên hệ</a>
+    </nav>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+
+    <!-- MENU TRÁI -->
+    <aside class="left-menu">
+        <h3>📋 Danh mục</h3>
+        <ul>
+            <li>Trà sữa</li>
+            <li>Trà trái cây</li>
+            <li>Trà nóng</li>
+            <li>Đá xay</li>
+        </ul>
+    </aside>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main>
+        <h2 id="product-name">Trà Sữa Truyền Thống</h2>
+
+        <div class="product-area">
+            <!-- ẢNH NHỎ -->
+            <ul class="thumbs">
+                <li><img src="../IMAGE/u1.jpg" onclick="changeDrink('Trà sữa truyền thống', 40000, 'u1.jpg')"></li>
+                <li><img src="../IMAGE/u2.jpg" onclick="changeDrink('Trà sữa socola', 45000, 'u2.jpg')"></li>
+                <li><img src="../IMAGE/u3.jpg" onclick="changeDrink('Trà sữa matcha', 50000, 'u3.jpg')"></li>
+                <li><img src="../IMAGE/u4.jpg" onclick="changeDrink('Trà đào cam sả', 42000, 'u4.jpg')"></li>
+                <li><img src="../IMAGE/u5.jpg" onclick="changeDrink('Trà vải', 38000, 'u5.jpg')"></li>
+                <li><img src="../IMAGE/u6.jpg" onclick="changeDrink('Trà sữa truyền thống', 40000, 'u6.jpg')"></li>
+                <li><img src="../IMAGE/u7.jpg" onclick="changeDrink('Trà sữa socola', 45000, 'u7.jpg')"></li>
+                <li><img src="../IMAGE/u8.jpg" onclick="changeDrink('Trà sữa matcha', 50000, 'u8.jpg')"></li>
+                <li><img src="../IMAGE/u9.jpg" onclick="changeDrink('Trà sữa hoa quả', 42000, 'u9.jpg')"></li>
+                <li><img src="../IMAGE/u10.jpg" onclick="changeDrink('Trà sữa', 38000, 'u10.jpg')"></li>
+            </ul>
+
+            <!-- ẢNH CHÍNH -->
+            <div class="main-img">
+                <img src="../IMAGE/u1.jpg" id="img-main">
+            </div>
+
+            <!-- THÔNG TIN -->
+            <div class="info">
+                <p><strong>Giá:</strong> <span id="price">40.000</span> VNĐ</p>
+                <label>Số lượng:</label>
+                <input type="number" value="1" min="1">
+
+                <button>🛒 Đặt hàng</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MENU PHẢI -->
+    <aside class="right-menu">
+        <h3>🔥 Ưu đãi</h3>
+        <p>✔ Giảm 10% cho SV</p>
+        <p>✔ Mua 2 tặng 1 (17h–19h)</p>
+        <p>✔ Free topping</p>
+    </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p> &copy; 2026 CỬA HÀNG TEA | Được thiết kế bởi Nguyễn Văn A | Hotline: 0983 xxx xxx</p>
+</footer>
+
+<script src="../JS/9_7product1.js"></script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f6f7fb;
+    color: #333;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: linear-gradient(135deg, #090909, #313030);
+    color: #fff;
+    padding: 18px 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    text-align: center;
+    font-size: 28px;
+}
+
+nav {
+    margin-top: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ================= LAYOUT ================= */
+.container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    align-items: flex-start;
+}
+
+/* ================= MENU TRÁI – PHẢI ================= */
+aside {
+    width: 250px;
+    min-width: 250px;
+    background: linear-gradient(180deg, #ffffff, #f1f1f1);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+aside h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #3e2723;
+    border-left: 5px solid #3e2723;
+    padding-left: 10px;
+    white-space: nowrap;
+}
+
+aside ul {
+    list-style: none;
+}
+
+aside li {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+aside p {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+aside li:hover {
+    background: #3e2723;
+    color: #fff;
+}
+
+/* ================= MAIN ================= */
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+main h2 {
+    margin-bottom: 18px;
+    font-size: 24px;
+    color: #3e2723;
+}
+
+/* ================= PRODUCT ================= */
+.product-area {
+    display: flex;
+    gap: 20px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* ================= THUMBNAILS ================= */
+.thumbs {
+    list-style: none;
+}
+
+.thumbs img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid #ddd;
+}
+
+.thumbs img:hover {
+    border-color: #3e2723;
+}
+
+/* ================= ẢNH CHÍNH ================= */
+.main-img img {
+    width: 600px;
+    height: 600px;
+    object-fit: cover;
+
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* ================= INFO ================= */
+.info {
+    max-width: 240px;
+}
+
+.info p {
+    margin-bottom: 10px;
+    font-size: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.info label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: 600;
+}
+
+.info input {
+    width: 70px;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.info button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #3e2723, #5d4037);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.info button:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: linear-gradient(135deg, #3e2723, #5d4037);
+    color: #fff;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+    font-size: 18px;
+}
+@media (max-width: 1024px) {
+
+    .container {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    aside {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .product-area {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .main-img img {
+        width: 240px;
+        height: 240px;
+    }
+}
+/*Response*/
+@media (max-width: 768px) {
+
+    /* Xếp dọc toàn bộ */
+    .container {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    main {
+        width: 100%;
+    }
+
+    /* Menu trái & phải thành block */
+    aside ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    aside li {
+        flex: 1 1 45%;
+        text-align: center;
+    }
+
+    /* Sản phẩm xếp dọc */
+    .product-area {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Ảnh chính không quá lớn */
+    .main-img img {
+        width: 220px;
+        height: 220px;
+    }
+
+    /* Thumbnails nằm ngang */
+    .thumbs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .thumbs img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .info {
+        max-width: 100%;
+        text-align: center;
+    }
+}
+/*response*/
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 14px;
+    }
+
+    .main-img img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .info button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}

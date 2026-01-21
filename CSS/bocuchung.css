@@ -1,0 +1,41 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+#container{
+    width: 1080px;
+    margin:auto;
+}
+#head{
+    background: pink;
+    color: white;
+    padding: 20px;
+    text-align:center;
+}
+#main{
+    display: flex;
+
+}
+#menu{
+    width: 20%;
+    background: rgb(67, 67, 192);
+    padding: 15px;
+}
+#menu ul{
+    list-style: none;
+}
+#menu li{
+    padding: 8px 0;
+    border-bottom: 1px solid rgb(19, 53, 117);
+}
+#content{
+    width:80%;
+    padding:15px;
+}
+#footer{
+    background: pink;
+    color: rgb(241, 236, 236);
+    text-align: center;
+    padding: 10px;
+}

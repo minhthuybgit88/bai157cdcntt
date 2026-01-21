@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f2f2f2;
+}
+
+/* HEADER */
+header {
+    background: #65d6f3;
+    color: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+header nav a:hover {
+    color: #f39c12;
+}
+
+/* CART ICON */
+.cart-icon {
+    cursor: pointer;
+    position: relative;
+    font-size: 20px;
+}
+
+#cart-count {
+    background: red;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    position: absolute;
+    top: -8px;
+    right: -12px;
+}
+
+/* BANNER */
+.banner {
+    background: linear-gradient(to right, #f4f8a6, #fbfcb1);
+    color: #f61212;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+/* FILTER */
+.filter {
+    background: #fff;
+    padding: 20px 40px;
+    display: flex;
+    gap: 20px;
+}
+.search-box {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.search-box input {
+    width: 300px;
+    max-width: 90%;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+/* PRODUCTS */
+.products {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+}
+
+.product {
+    background: #fff;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.price {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.product button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #f39c12;
+    cursor: pointer;
+}
+
+/* COMMIT NEW */
+.commit {
+    background: linear-gradient(to right, #5ff9f7, #80eef6);
+    color: #fff;
+    padding: 60px 40px;
+    text-align: center;
+}
+
+.commit h2 {
+    margin-bottom: 40px;
+    color: #f39c12;
+}
+
+.commit-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.commit-item {
+    background: #fff;
+    color: #333;
+    padding: 25px 20px;
+    border-radius: 12px;
+    transition: transform 0.3s;
+}
+
+.commit-item:hover {
+    transform: translateY(-8px);
+}
+
+.commit-item .icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.commit-item h3 {
+    margin-bottom: 10px;
+    color: #e67e22;
+}
+
+/* CART */
+#cart {
+    position: fixed;
+    right: -320px;
+    top: 0;
+    width: 300px;
+    height: 100%;
+    background: #fff;
+    padding: 20px;
+    transition: 0.4s;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+#cart.active {
+    right: 0;
+}
+
+#cart ul {
+    list-style: none;
+    margin: 15px 0;
+}
+
+#cart button {
+    width: 100%;
+    padding: 10px;
+    background: #f39c12;
+    border: none;
+}
+/* GIỎ HÀNG
+#cart {
+    position: fixed;
+    top: 0;
+    right: -320px;    
+    width: 300px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+    padding: 20px;
+    transition: right 0.4s ease;
+    z-index: 1000;
+}
+*/
+/* KHI HIỆN 
+#cart.show {
+    right: 0;
+}
+*/
+/* GIỎ HÀNG */
+#cart {
+    position: fixed;
+    top: 70px;
+    right: -350px;          /* ẨN bên phải */
+    width: 320px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    padding: 15px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+}
+
+/* Khi hiển thị */
+#cart.active {
+    right: 20px;
+}
+
+#cart h3 {
+    margin-bottom: 10px;
+    text-align: center;
+    color: #e74c3c;
+}
+
+#cart ul {
+    list-style: none;
+    padding: 0;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+#cart ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ccc;
+    font-size: 14px;
+}
+
+#cart button {
+    width: 100%;
+    padding: 10px;
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#cart button:hover {
+    background: #c0392b;
+}
+
+/* FOOTER */
+footer {
+    background: #65d6f3;
+    color: #f8efef;
+    text-align: center;
+    padding: 15px;
+}

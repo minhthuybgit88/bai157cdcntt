@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input trên form qua Javascript DOM</title>
+    <link rel="stylesheet" href="../CSS/9_10.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <h1>CỬA HÀNG TRÀ SỮA</h1>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- LEFT MENU -->
+    <aside class="sidebar left">
+        <h3>DANH MỤC</h3>
+        <ul>
+            <li>Trà sữa</li>
+            <li>Nước cam</li>
+            <li>Cà phê</li>
+            <li>Trà chanh</li>
+        </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <section class="content">
+        <h2>Danh sách sản phẩm</h2>
+
+        <!-- TAB -->
+        <ul class="tab">
+            <li class="tab-item active" onclick="changeProductList('trend', this)">Phổ biến</li>
+            <li class="tab-item" onclick="changeProductList('new', this)">Mới nhất</li>
+            <li class="tab-item" onclick="changeProductList('best-sell', this)">Bán chạy</li>
+        </ul>
+
+        <!-- PRODUCTS -->
+        <div id="trend" class="product-box">
+            <ul class="product-list">
+                <li><img src="../IMAGE/u1.jpg"></li>
+                <li><img src="../IMAGE/u2.jpg"></li>
+                <li><img src="../IMAGE/u3.jpg"></li>
+                <li><img src="../IMAGE/u4.jpg"></li>
+                <li><img src="../IMAGE/u5.jpg"></li>
+                <li><img src="../IMAGE/u6.jpg"></li>
+            </ul>
+        </div>
+
+        <div id="new" class="product-box">
+            <ul class="product-list">
+                <li><img src="../IMAGE/u7.jpg"></li>
+                <li><img src="../IMAGE/u8.jpg"></li>
+                <li><img src="../IMAGE/u9.jpg"></li>
+                <li><img src="../IMAGE/u10.jpg"></li>
+                <li><img src="../IMAGE/u1.jpg"></li>
+                <li><img src="../IMAGE/u2.jpg"></li>
+            </ul>
+        </div>
+
+        <div id="best-sell" class="product-box">
+            <ul class="product-list">
+                <li><img src="../IMAGE/u3.jpg"></li>
+                <li><img src="../IMAGE/u4.jpg"></li>
+                <li><img src="../IMAGE/u5.jpg"></li>
+                <li><img src="../IMAGE/u6.jpg"></li>
+                <li><img src="../IMAGE/u7.jpg"></li>
+                <li><img src="../IMAGE/u8.jpg"></li>
+            </ul>
+        </div>
+
+        <!-- FORM -->
+        <h2>ĐẶT HÀNG NHANH</h2>
+
+        <form class="order-form">
+            <input type="text" id="customerName" placeholder="Họ tên khách hàng">
+            <select id="product">
+                <option value="">-- Chọn sản phẩm --</option>
+                <option>Trà sữa truyền thống</option>
+                <option>Trà sữa matcha</option>
+                <option>Cà phê sữa</option>
+                <option>Trà chanh</option>
+            </select>
+            <label>Mức giá</label>
+            <div class="price">
+                <label>
+                    <input type="radio" name="price" value="20000"> 20.000đ
+                </label>
+                <label>
+                    <input type="radio" name="price" value="30000"> 30.000đ
+                </label>
+                <label>
+                    <input type="radio" name="price" value="40000"> 40.000đ
+                </label>
+            </div>
+
+            <input type="number" id="quantity" min="1" placeholder="Số lượng">
+
+            <div class="size">
+                <label><input type="radio" name="size" value="M"> Size M</label>
+                <label><input type="radio" name="size" value="L"> Size L</label>
+            </div>
+
+            <button type="button" onclick="order()">Đặt hàng</button>
+        </form>
+
+        <div id="result" class="result-box"></div>
+        <div class="todo-box">
+        <h3>Ghi chú </h3>
+        <input type="text" id="todoInput" placeholder="Nhập công việc...">
+        <button onclick="addTodo()">Thêm</button>
+
+        <ul id="todoList"></ul>
+        </div>
+    </section>
+
+    <!-- RIGHT MENU -->
+    <aside class="sidebar right">
+        <h3>KHUYẾN MẠI</h3>
+        <p>✔ Sale đến 50%</p>
+        <p>✔ Mua 2 tặng 1</p>
+        <p>✔ Free topping</p>
+    </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p> &copy; 2026 CỬA HÀNG TEA | Được thiết kế bởi Nguyễn Văn A | Hotline: 0983 xxx xxx</p>
+</footer>
+
+<script src="../JS/9_10.js"></script>
+</body>
+</html>
